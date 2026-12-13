@@ -26,6 +26,9 @@ Open http://localhost:5173
 - Backend: `python -m pytest` (inside `backend`)
 - Frontend: `npm test` (inside `frontend`)
 
+## My AI Usage
+I used two AI tools. Gemini generated most of the code and tests. I used Claude for planning, step-by-step guidance, reviewing Gemini's output, fixing test bugs, checking the final repository and drafting this README. Session logs are in `prompts/`.
+
 ## Screenshots
 ![Login](screenshots/login.png)
 ![User view](screenshots/user-view.png)
