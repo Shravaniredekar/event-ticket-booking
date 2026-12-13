@@ -1,4 +1,3 @@
-import re
 from email_validator import EmailNotValidError, validate_email
 from flask_jwt_extended import create_access_token
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -7,7 +6,6 @@ from ..repositories.user_repository import UserRepository
 from ..utils.errors import ConflictError, UnauthorizedError, ValidationError
 
 MIN_PASSWORD_LENGTH = 8
-_DEV_LOCAL_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 class AuthService:
@@ -17,13 +15,10 @@ class AuthService:
     def _normalize_and_validate_email(self, raw_email: object) -> str:
         if not isinstance(raw_email, str) or not raw_email.strip():
             raise ValidationError("Email is required.")
-        candidate = raw_email.strip().lower()
         try:
-            validated = validate_email(candidate, check_deliverability=False)
+            validated = validate_email(raw_email.strip(), check_deliverability=False)
             return validated.normalized.lower()
         except EmailNotValidError:
-            if _DEV_LOCAL_EMAIL_RE.match(candidate):
-                return candidate
             raise ValidationError("Invalid email address.")
 
     def _validate_password(self, raw_password: object) -> str:
@@ -33,7 +28,7 @@ class AuthService:
             )
         return raw_password
 
-    def register(self, payload: dict | None) -> tuple[User, str]:
+    def _create_user_with_role(self, payload: dict | None, role: str) -> User:
         data = payload if isinstance(payload, dict) else {}
         email = self._normalize_and_validate_email(data.get("email"))
         password = self._validate_password(data.get("password"))
@@ -44,14 +39,23 @@ class AuthService:
         user = User(
             email=email,
             password_hash=generate_password_hash(password),
-            role="user",
+            role=role,
         )
-        self.user_repository.add(user)
+        return self.user_repository.add(user)
+
+    def register(self, payload: dict | None) -> tuple[User, str]:
+        user = self._create_user_with_role(payload, role="user")
         token = create_access_token(
             identity=str(user.id),
             additional_claims={"role": user.role},
         )
         return user, token
+
+    def create_admin(self, email: str, password: str) -> User:
+        return self._create_user_with_role(
+            {"email": email, "password": password},
+            role="admin",
+        )
 
     def login(self, payload: dict | None) -> tuple[User, str]:
         data = payload if isinstance(payload, dict) else {}

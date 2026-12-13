@@ -1,10 +1,14 @@
 from pathlib import Path
 from flask import Flask, jsonify
+from .cli import create_admin_command
 from .config import Config
 from .extensions import db, jwt
+from .models import booking as _booking_model  # noqa: F401
+from .models import event as _event_model  # noqa: F401
 from .models import user as _user_model  # noqa: F401
 from .routes.auth_routes import auth_bp
-from .routes.protected_stubs import bookings_bp, events_bp
+from .routes.event_routes import events_bp
+from .routes.protected_stubs import bookings_bp
 from .utils.errors import AppError
 
 
@@ -32,7 +36,8 @@ def create_app(config_overrides: dict | None = None) -> Flask:
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(events_bp)
-    app.register_blueprint(bookings_bp)
+    app.register_blueprint(bookings_bp, url_prefix="/api")
+    app.cli.add_command(create_admin_command)
 
     with app.app_context():
         db.create_all()
