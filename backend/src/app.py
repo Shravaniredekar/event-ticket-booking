@@ -7,8 +7,8 @@ from .models import booking as _booking_model  # noqa: F401
 from .models import event as _event_model  # noqa: F401
 from .models import user as _user_model  # noqa: F401
 from .routes.auth_routes import auth_bp
+from .routes.booking_routes import booking_bp
 from .routes.event_routes import events_bp
-from .routes.protected_stubs import bookings_bp
 from .utils.errors import AppError
 
 
@@ -36,7 +36,7 @@ def create_app(config_overrides: dict | None = None) -> Flask:
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(events_bp)
-    app.register_blueprint(bookings_bp, url_prefix="/api")
+    app.register_blueprint(booking_bp)
     app.cli.add_command(create_admin_command)
 
     with app.app_context():

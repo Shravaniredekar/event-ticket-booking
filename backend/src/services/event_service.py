@@ -1,4 +1,5 @@
 from datetime import datetime
+from ..extensions import db
 from ..models.event import Event
 from ..repositories.event_repository import EventRepository
 from ..utils.datetime_utils import parse_iso_utc, utc_now
@@ -156,5 +157,17 @@ class EventService:
 
         data = payload if isinstance(payload, dict) else {}
         seats = self._validate_positive_int(data.get("seats"), "seats")
-        event.seats_available += seats
-        return self.event_repository.save(event)
+
+        try:
+            updated = self.event_repository.increment_seats_atomically(event_id, seats)
+            if not updated:
+                raise NotFoundError("Event not found.")
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+            raise
+
+        refreshed = self.event_repository.get_by_id(event_id)
+        if refreshed is None:
+            raise NotFoundError("Event not found.")
+        return refreshed

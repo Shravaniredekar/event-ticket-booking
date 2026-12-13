@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import select
+from sqlalchemy import select, update
 from ..extensions import db
 from ..models.booking import Booking
 from ..models.event import Event
@@ -33,6 +33,24 @@ class EventRepository:
     def has_bookings(self, event_id: int) -> bool:
         stmt = select(Booking.id).where(Booking.event_id == event_id).limit(1)
         return self.session.execute(stmt).first() is not None
+
+    def decrement_seats_atomically(self, event_id: int, ticket_count: int) -> bool:
+        stmt = (
+            update(Event)
+            .where(Event.id == event_id, Event.seats_available >= ticket_count)
+            .values(seats_available=Event.seats_available - ticket_count)
+        )
+        result = self.session.execute(stmt)
+        return (result.rowcount or 0) == 1
+
+    def increment_seats_atomically(self, event_id: int, seat_count: int) -> bool:
+        stmt = (
+            update(Event)
+            .where(Event.id == event_id)
+            .values(seats_available=Event.seats_available + seat_count)
+        )
+        result = self.session.execute(stmt)
+        return (result.rowcount or 0) == 1
 
     def list_upcoming(self, now: datetime) -> list[Event]:
         now_utc = ensure_utc(now)
