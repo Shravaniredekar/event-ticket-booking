@@ -1,0 +1,206 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Shravani\projects\event-ticket-booking\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Shravani\projects\event-ticket-booking\backend
+plugins: cov-7.1.0
+collecting ... collected 24 items
+
+tests/test_auth.py::test_register_user_success PASSED                    [  4%]
+tests/test_auth.py::test_register_duplicate_email_rejected PASSED        [  8%]
+tests/test_auth.py::test_register_input_validation PASSED                [ 12%]
+tests/test_auth.py::test_register_ignores_client_supplied_role PASSED    [ 16%]
+tests/test_auth.py::test_login_success_returns_jwt PASSED                [ 20%]
+tests/test_auth.py::test_login_failure_rejects_bad_credentials PASSED    [ 25%]
+tests/test_auth.py::test_protected_endpoints_require_jwt_token PASSED    [ 29%]
+tests/test_bookings.py::test_book_tickets_success_and_persists_booking_record PASSED [ 33%]
+tests/test_bookings.py::test_booking_price_snapshot_unaffected_by_later_event_price_change PASSED [ 37%]
+tests/test_bookings.py::test_invalid_ticket_counts_and_exceeding_seats_rejected_without_changing_seats PASSED [ 41%]
+tests/test_bookings.py::test_cannot_book_past_event PASSED               [ 45%]
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats PASSED [ 50%]
+tests/test_bookings.py::test_my_bookings_returns_only_current_user_bookings_with_event_details PASSED [ 54%]
+tests/test_bookings.py::test_cancel_booking_owner_only_before_start_and_no_double_cancel PASSED [ 58%]
+tests/test_bookings.py::test_cannot_cancel_booking_after_event_has_started PASSED [ 62%]
+tests/test_events.py::test_create_admin_cli_command PASSED               [ 66%]
+tests/test_events.py::test_admin_can_create_event_and_non_admin_is_forbidden PASSED [ 70%]
+tests/test_events.py::test_duplicate_event_code_rejected_on_create_and_update PASSED [ 75%]
+tests/test_events.py::test_event_field_validation_on_create_and_update PASSED [ 79%]
+tests/test_events.py::test_list_upcoming_events_excludes_past_events PASSED [ 83%]
+tests/test_events.py::test_search_and_filter_events PASSED               [ 87%]
+tests/test_events.py::test_update_and_delete_event_including_booking_guard PASSED [ 91%]
+tests/test_events.py::test_add_seats_admin_only_and_validation PASSED    [ 95%]
+tests/test_persistence.py::test_sqlite_file_database_persists_across_app_instances PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_auth.py: 5 warnings
+tests/test_bookings.py: 8 warnings
+tests/test_events.py: 7 warnings
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 15 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_bookings.py: 8 warnings
+tests/test_events.py: 7 warnings
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 15 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305D148B0>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305D69B70>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305DCBE20>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA04F0>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA0F40>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA14E0>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA1E40>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA2A70>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA2E30>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305FD8310>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_bookings.py::test_atomic_conditional_update_prevents_booking_same_last_seats
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:284: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305FDB4C0>
+    (
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_list_upcoming_events_excludes_past_events
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:171: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305FD94E0>
+    return operator.itemgetter(index)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_list_upcoming_events_excludes_past_events
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:171: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305FDA7A0>
+    return operator.itemgetter(index)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_list_upcoming_events_excludes_past_events
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:171: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305FD9C60>
+    return operator.itemgetter(index)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_list_upcoming_events_excludes_past_events
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:171: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA2890>
+    return operator.itemgetter(index)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_list_upcoming_events_excludes_past_events
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:171: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA1B70>
+    return operator.itemgetter(index)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_list_upcoming_events_excludes_past_events
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\sqlalchemy\engine\result.py:171: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA0130>
+    return operator.itemgetter(index)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_update_and_delete_event_including_booking_guard
+  C:\Users\Shravani\projects\event-ticket-booking\backend\tests\test_events.py:388: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    assert Event.query.get(booked_id) is not None
+
+tests/test_events.py::test_update_and_delete_event_including_booking_guard
+  C:\Users\Shravani\projects\event-ticket-booking\backend\tests\test_events.py:394: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    assert Event.query.get(free_id) is None
+
+tests/test_persistence.py::test_sqlite_file_database_persists_across_app_instances
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\werkzeug\routing\rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305FDA5C0>
+    code = compile(module, "<werkzeug routing>", "exec")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_persistence.py::test_sqlite_file_database_persists_across_app_instances
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\werkzeug\routing\rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305FDA980>
+    code = compile(module, "<werkzeug routing>", "exec")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_persistence.py::test_sqlite_file_database_persists_across_app_instances
+  C:\Users\Shravani\projects\event-ticket-booking\.venv\Lib\site-packages\werkzeug\routing\rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x0000019305EA16C0>
+    code = compile(module, "<werkzeug routing>", "exec")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.3-final-0 _______________
+
+Name                                     Stmts   Miss  Cover
+------------------------------------------------------------
+src\__init__.py                              0      0   100%
+src\app.py                                  36      0   100%
+src\cli.py                                  15      2    87%
+src\config.py                                8      0   100%
+src\extensions.py                            4      0   100%
+src\models\__init__.py                       0      0   100%
+src\models\booking.py                       14      0   100%
+src\models\event.py                         13      0   100%
+src\models\user.py                           9      0   100%
+src\repositories\__init__.py                 0      0   100%
+src\repositories\booking_repository.py      26      0   100%
+src\repositories\event_repository.py        57      0   100%
+src\repositories\user_repository.py         11      0   100%
+src\routes\__init__.py                       0      0   100%
+src\routes\auth_routes.py                   15      0   100%
+src\routes\booking_routes.py                33      0   100%
+src\routes\event_routes.py                  44      0   100%
+src\services\__init__.py                     0      0   100%
+src\services\auth_service.py                48      1    98%
+src\services\booking_service.py             73      8    89%
+src\services\event_service.py              116     12    90%
+src\utils\__init__.py                        0      0   100%
+src\utils\datetime_utils.py                 15      2    87%
+src\utils\decorators.py                     12      0   100%
+src\utils\errors.py                         17      1    94%
+------------------------------------------------------------
+TOTAL                                      566     26    95%
+======================= 24 passed, 57 warnings in 3.33s =======================
